@@ -20,6 +20,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           BATIK OKRA ADMIN
         </Link>
         <div className="flex items-center gap-6">
+          <Link href="/admin" className="text-[12px] tracking-[2px] text-[#333] hover:text-black">
+            DASHBOARD
+          </Link>
+          <Link
+            href="/admin/produk"
+            className="text-[12px] tracking-[2px] text-[#333] hover:text-black"
+          >
+            PRODUK
+          </Link>
           <Link href="/" className="text-[12px] tracking-[2px] text-[#333] hover:text-black">
             LIHAT SITUS
           </Link>
