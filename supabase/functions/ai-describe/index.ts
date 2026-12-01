@@ -133,7 +133,10 @@ const response = await fetch(
             { inline_data: { mime_type: file.type, data: base64 } },
           ],
         }],
-        generationConfig: { responseMimeType: 'application/json' },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          thinkingConfig: { thinkingBudget: 0 },
+        },
       }),
     },
   )
