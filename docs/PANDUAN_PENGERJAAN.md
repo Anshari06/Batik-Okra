@@ -34,7 +34,7 @@ Aturan main:
 ## Status Saat Ini
 
 - [x] Step 1 — Scaffold Next.js 14 + TS + Tailwind (App Router, `src/`, alias `@/*`), repo ter-push
-- [ ] Step 2 — Project Supabase + tabel + RLS + seed
+- [x] Step 2 — Project Supabase + tabel + RLS + seed
 - [x] Step 3 — Konstanta & komponen dasar
 - [x] Step 4 — Beranda
 - [x] Step 5 — Katalog

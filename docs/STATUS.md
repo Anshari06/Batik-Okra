@@ -1,6 +1,6 @@
 # Status Pengerjaan — Batik Okra
 
-Terakhir diperbarui: **2026-11-24** oleh Anshari Shidqi (frontend)
+Terakhir diperbarui: **2026-12-01** oleh Anshari Shidqi (frontend)
 
 Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblokir
 
@@ -9,18 +9,18 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | # | Step | Status | Tanggal | Catatan |
 |---|---|---|---|---|
 | 1 | Scaffold Next.js 14 + TS + Tailwind | ✅ | 2026-11-23 | App Router, `src/`, alias `@/*` |
-| 2 | Project Supabase + tabel + RLS + seed | ⬜ | | menunggu partner |
+| 2 | Project Supabase + tabel + RLS + seed | ✅ | 2026-12-01 | Project `jwliwrtbhwvlkhxtllpo` live: tabel + RLS + Realtime + bucket `produk` + 2 Edge Function ter-deploy. Seed 20 produk asli (foto `/assets/`) menunggu dijalankan di SQL Editor. `.env.local` sudah dibuat |
 | 3 | Konstanta & komponen dasar | ✅ | 2026-11-23 | `constants.ts`, `supabase.ts`, `types.ts`, Header/Footer/StatusBadge/ProductCard/TanyaButton, font Inter, route group `(publik)` |
 | 4 | Beranda | ✅ | 2026-11-23 | 9 section Figma; produk dari `mock-products.ts` (TODO Step 5); gambar memakai foto asli sejak Step 5 |
 | 5 | Katalog + filter + empty state | ✅ | 2026-11-23 | Filter search/ketersediaan/kategori/warna/asal/harga + reset, sort Terbaru/Harga, Load More, 2 empty state; data masih `mock-products.ts` (20 produk) |
 | 6 | Detail produk (TERSEDIA/TERJUAL) | ✅ | 2026-11-24 | `/produk/[kode]` statis 20 kode; badge otomatis, gambar `opacity-55` + Sold Banner saat TERJUAL, tombol WA berisi nama+kode, Motif Mirip maks 4 |
 | 7 | Kunjungi + tombol chat | ✅ | 2026-11-24 | `/kunjungi`: alamat, jam buka, tiket workshop, tips, peta Google Maps embed + tombol buka Maps, 3 kartu aktivitas, kartu WA/IG, FAQ `<details>`; tombol chat mengambang dari layout `(publik)` |
-| 8 | Realtime status produk | ⬜ | | butuh Step 2 selesai |
+| 8 | Realtime status produk | ⬜ | | siap dikerjakan |
 | 9 | Login admin | ⬜ | | |
 | 10 | Dashboard admin | ⬜ | | |
 | 11 | Kelola produk (toggle status + konfirmasi) | ⬜ | | |
-| 12 | Form tambah produk + AI description | ⬜ | | butuh `ai-describe` dari partner |
-| 13 | UI chatbot | ⬜ | | butuh `chatbot` dari partner |
+| 12 | Form tambah produk + AI description | ⬜ | | `ai-describe` sudah ter-deploy |
+| 13 | UI chatbot | ⬜ | | `chatbot` sudah ter-deploy |
 | 14 | Verifikasi visual & fungsional | ⬜ | | |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
 
@@ -36,7 +36,9 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 
 ## Butuh dari partner
 
-- (kosong)
+- Pastikan **1 akun admin** sudah dibuat di Supabase Authentication → Users (wajib untuk Step 9).
+- Pastikan **`GOOGLE_AI_API_KEY`** sudah di-set sebagai secret Edge Function (baru terbukti saat Step 12).
+- `ai-describe` hanya mengecek ada/tidaknya header `Authorization`, belum memverifikasi tokennya — siapa pun yang punya anon key bisa memanggil dan memakai kuota AI. Disarankan tambah `supabase.auth.getUser(token)`.
 
 ## Kendala / Catatan
 
@@ -49,6 +51,7 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-01 | Step 2 ✅: project Supabase live (tabel, RLS, Realtime, bucket, 2 Edge Function), `.env.local` + `.env.example` dibuat. Seed diganti 20 produk asli (kode slug, foto `/assets/`, `created_at` eksplisit, 16 TERSEDIA / 4 TERJUAL) — perlu dijalankan sekali di SQL Editor |
 | 2026-11-24 | Polish publik: nomor WA asli (+62 822-6079-3266 untuk tombol, +62 881-8160-672 tampil di `/kunjungi`), menu navigasi mobile, halaman 404 Bahasa Indonesia, metadata `/katalog` |
 | 2026-11-24 | Step 7: halaman `/kunjungi` (alamat, jam buka, tiket, tips, peta, aktivitas, kontak, FAQ) + 3 foto aktivitas dari Figma; alamat & jam buka dipindah ke `constants.ts` (Sen–Jum 08.00–17.00, Sab 08.00–14.00, Minggu tutup) |
 | 2026-11-24 | Step 6: halaman `/produk/[kode]` (detail TERSEDIA & TERJUAL, produk mirip) + deskripsi/pola di `mock-products.ts` |
