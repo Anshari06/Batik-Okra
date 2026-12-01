@@ -4,60 +4,33 @@ import type { Metadata } from "next";
 import { ArrowLeft, MessageCircle, Star } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import StatusBadge from "@/components/StatusBadge";
-import { MOCK_PRODUCTS } from "@/lib/mock-products";
+import { getProductByKode, getProdukMirip } from "@/lib/products";
 import {
   KATEGORI_OPTIONS,
   WHATSAPP_ADMIN,
   formatRupiah,
   waLink,
 } from "@/lib/constants";
-import type { Product } from "@/lib/types";
-
-// TODO Step 5+: ganti dengan query Supabase (`products` by kode) setelah Step 2.
-const produkByKode = (kode: string) =>
-  MOCK_PRODUCTS.find((p) => p.kode.toLowerCase() === kode.toLowerCase());
 
 const labelKategori = (kategori: string) =>
   KATEGORI_OPTIONS.find((o) => o.value === kategori)?.label ?? kategori;
 
-// Produk mirip: kategori sama & masih TERSEDIA, maksimal 4 (Figma 829:550)
-function produkMirip(produk: Product): Product[] {
-  const sesama = MOCK_PRODUCTS.filter(
-    (p) =>
-      p.kode !== produk.kode &&
-      p.status === "TERSEDIA" &&
-      p.kategori === produk.kategori
-  );
-  if (sesama.length >= 4) return sesama.slice(0, 4);
-  const lainnya = MOCK_PRODUCTS.filter(
-    (p) =>
-      p.kode !== produk.kode &&
-      p.status === "TERSEDIA" &&
-      !sesama.some((s) => s.kode === p.kode)
-  );
-  return [...sesama, ...lainnya].slice(0, 4);
-}
-
-export function generateStaticParams() {
-  return MOCK_PRODUCTS.map((p) => ({ kode: p.kode }));
-}
-
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
   params: { kode: string };
-}): Metadata {
-  const produk = produkByKode(params.kode);
+}): Promise<Metadata> {
+  const produk = await getProductByKode(params.kode);
   return { title: produk ? `${produk.nama} — Batik Okra` : "Motif tidak ditemukan" };
 }
 
-export default function DetailProduk({ params }: { params: { kode: string } }) {
-  const produk = produkByKode(params.kode);
+export default async function DetailProduk({ params }: { params: { kode: string } }) {
+  const produk = await getProductByKode(params.kode);
   if (!produk) notFound();
 
   const terjual = produk.status === "TERJUAL";
   const pesan = `Halo, saya tertarik dengan motif ${produk.nama} (${produk.kode}).`;
-  const mirip = produkMirip(produk);
+  const mirip = await getProdukMirip(produk);
 
   return (
     <div className="mx-auto w-full max-w-[1440px]">

@@ -2,8 +2,11 @@
 import Link from "next/link";
 import { Star, PackageCheck, MessageCircle } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import { MOCK_PRODUCTS } from "@/lib/mock-products";
+import { getProducts } from "@/lib/products";
 import { ALAMAT, JAM_BUKA, WHATSAPP_ADMIN, WHATSAPP_ADMIN_DISPLAY, waLink } from "@/lib/constants";
+
+// Stok berubah dari admin, jadi jangan di-prerender saat build
+export const dynamic = "force-dynamic";
 
 // Foto section Beranda diambil dari frame Figma 829:19
 const HERO_IMG = "/assets/26ee8fb305779d835219f84c64bb88a1.jpg";
@@ -72,7 +75,9 @@ const TILE_ROW_2 = [
   { label: "Truntum", img: "/assets/495cf0eaaeb26366a9f9fd35d1e80064.jpg" },
 ];
 
-export default function Beranda() {
+export default async function Beranda() {
+  const motifTerbaru = (await getProducts()).slice(0, 4);
+
   return (
     <>
       {/* Hero */}
@@ -247,7 +252,7 @@ export default function Beranda() {
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {MOCK_PRODUCTS.slice(0, 4).map((produk) => (
+          {motifTerbaru.map((produk) => (
             <ProductCard key={produk.kode} product={produk} imageHeight={320} />
           ))}
         </div>
