@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ListFilter, SearchX } from "lucide-react";
 import FilterPanel from "@/components/FilterPanel";
@@ -10,6 +10,7 @@ import {
   filterProducts,
   type KatalogFilter,
 } from "@/lib/filter-products";
+import { supabase } from "@/lib/supabase";
 import type { Product } from "@/lib/types";
 
 const PAGE_SIZE = 12;
@@ -17,9 +18,31 @@ const PAGE_SIZE = 12;
 const SARAN_KATA_KUNCI = ["Parang", "Kawung", "Mega Mendung", "Truntum"];
 
 export default function KatalogClient({ products }: { products: Product[] }) {
+  const [produk, setProduk] = useState(products);
   const [filters, setFilters] = useState<KatalogFilter>(EMPTY_FILTER);
   const [sort, setSort] = useState<"terbaru" | "harga">("terbaru");
   const [shown, setShown] = useState(PAGE_SIZE);
+
+  // FR-02: admin mengubah status -> badge di katalog ikut berubah tanpa reload
+  useEffect(() => {
+    const channel = supabase
+      .channel("products-status")
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "products" },
+        (payload) => {
+          const baru = payload.new as Product;
+          setProduk((list) =>
+            list.map((p) => (p.kode === baru.kode ? { ...p, ...baru } : p))
+          );
+        }
+      )
+      .subscribe();
+
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, []);
 
   const patch = (p: Partial<KatalogFilter>) => {
     setFilters((f) => ({ ...f, ...p }));
@@ -29,8 +52,8 @@ export default function KatalogClient({ products }: { products: Product[] }) {
   const reset = () => patch(EMPTY_FILTER);
 
   const filtered = useMemo(
-    () => filterProducts(products, filters, sort),
-    [products, filters, sort]
+    () => filterProducts(produk, filters, sort),
+    [produk, filters, sort]
   );
 
   const visible = filtered.slice(0, shown);
