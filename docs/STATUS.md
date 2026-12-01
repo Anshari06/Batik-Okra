@@ -15,8 +15,8 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | 5 | Katalog + filter + empty state | ✅ | 2026-11-23 | Filter search/ketersediaan/kategori/warna/asal/harga + reset, sort Terbaru/Harga, Load More, 2 empty state; data masih `mock-products.ts` (20 produk) |
 | 6 | Detail produk (TERSEDIA/TERJUAL) | ✅ | 2026-11-24 | `/produk/[kode]` statis 20 kode; badge otomatis, gambar `opacity-55` + Sold Banner saat TERJUAL, tombol WA berisi nama+kode, Motif Mirip maks 4 |
 | 7 | Kunjungi + tombol chat | ✅ | 2026-11-24 | `/kunjungi`: alamat, jam buka, tiket workshop, tips, peta Google Maps embed + tombol buka Maps, 3 kartu aktivitas, kartu WA/IG, FAQ `<details>`; tombol chat mengambang dari layout `(publik)` |
-| 8 | Realtime status produk | ⬜ | | siap dikerjakan |
-| 9 | Login admin | ⬜ | | |
+| 8 | Realtime status produk | 🟡 | 2026-12-01 | Subscribe `postgres_changes` UPDATE di `KatalogClient`; belum diuji live (butuh akun admin untuk ubah status) |
+| 9 | Login admin | 🟡 | 2026-12-01 | `/login` + `middleware.ts` (`@supabase/ssr`); redirect `/admin` → `/login` sudah terbukti, login sukses belum diuji (belum ada akun) |
 | 10 | Dashboard admin | ⬜ | | |
 | 11 | Kelola produk (toggle status + konfirmasi) | ⬜ | | |
 | 12 | Form tambah produk + AI description | ⬜ | | `ai-describe` sudah ter-deploy |
@@ -51,6 +51,8 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-01 | Step 8a ✅: data publik pindah dari `mock-products.ts` ke Supabase (`src/lib/products.ts`, `mock-products.ts` dihapus). Beranda/Katalog/Detail render per request; detail tidak lagi SSG 20 kode tetap |
+| 2026-12-01 | Step 8b + 9 (kode): Realtime badge katalog, `/login`, `middleware.ts` proteksi `/admin/*`; uji live menunggu akun admin |
 | 2026-12-01 | Step 2 ✅: project Supabase live (tabel, RLS, Realtime, bucket, 2 Edge Function), `.env.local` + `.env.example` dibuat. Seed diganti 20 produk asli (kode slug, foto `/assets/`, `created_at` eksplisit, 16 TERSEDIA / 4 TERJUAL) — perlu dijalankan sekali di SQL Editor |
 | 2026-11-24 | Polish publik: nomor WA asli (+62 822-6079-3266 untuk tombol, +62 881-8160-672 tampil di `/kunjungi`), menu navigasi mobile, halaman 404 Bahasa Indonesia, metadata `/katalog` |
 | 2026-11-24 | Step 7: halaman `/kunjungi` (alamat, jam buka, tiket, tips, peta, aktivitas, kontak, FAQ) + 3 foto aktivitas dari Figma; alamat & jam buka dipindah ke `constants.ts` (Sen–Jum 08.00–17.00, Sab 08.00–14.00, Minggu tutup) |

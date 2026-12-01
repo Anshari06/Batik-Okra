@@ -40,6 +40,7 @@ Aturan main:
 - [x] Step 5 — Katalog
 - [x] Step 6 — Detail produk
 - [x] Step 7 - Kunjungi + tombol chat
+- [x] Step 8a — Sambung data Supabase (Beranda, Katalog, Detail)
 - [ ] Step 8 — Realtime status
 - [ ] Step 9 — Login admin
 - [ ] Step 10 — Dashboard admin
@@ -160,6 +161,9 @@ Alamat, jam buka, kontak, peta. Tombol chat mengambang global.
 ---
 
 ## Fase 3 — Realtime (FR-02/FR-03)
+
+### Step 8a — Sambung data Supabase
+Sumber tunggal `src/lib/products.ts` (`getProducts`, `getProductByKode`, `getProdukMirip`). Beranda, Katalog, dan Detail membaca dari tabel `products`, bukan `mock-products.ts` (sudah dihapus). Halaman dirender per request (`force-dynamic`) supaya perubahan stok langsung terlihat; Detail tidak lagi memakai `generateStaticParams` — kalau tidak, produk baru dari admin tidak akan punya halaman.
 
 ### Step 8 — Supabase Realtime
 Subscribe `postgres_changes` pada `products`; saat admin mengubah status, badge katalog publik berubah tanpa reload (≤5 detik). Uji dulu dengan update manual via SQL.
