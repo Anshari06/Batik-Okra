@@ -14,34 +14,35 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen bg-[#f2f2f2]">
-      <header className="flex items-center justify-between bg-white px-6 py-4 md:px-[60px]">
-        <Link href="/admin" className="text-[14px] font-extrabold tracking-[1px] text-black">
-          BATIK OKRA ADMIN
+    <div className="flex min-h-screen flex-col bg-white">
+      {/* Admin Bar — frame Figma 829:1434 */}
+      <header className="flex items-center justify-between bg-black px-6 py-[14px] md:px-[32px]">
+        <Link href="/admin" className="flex items-center gap-[10px]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG lokal */}
+          <img
+            src="/assets/logomark.svg"
+            alt=""
+            width={30}
+            height={30}
+            className="h-[30px] w-[30px]"
+          />
+          <span className="text-[14px] font-extrabold tracking-[1px] text-white">
+            BATIK OKRA — ADMIN
+          </span>
         </Link>
-        <div className="flex items-center gap-6">
-          <Link href="/admin" className="text-[12px] tracking-[2px] text-[#333] hover:text-black">
-            DASHBOARD
+        <div className="flex items-center gap-5 text-[12px] text-[#ccc]">
+          <Link href="/admin" className="hover:text-white">
+            Admin
           </Link>
-          <Link
-            href="/admin/produk"
-            className="text-[12px] tracking-[2px] text-[#333] hover:text-black"
-          >
-            PRODUK
-          </Link>
-          <Link href="/" className="text-[12px] tracking-[2px] text-[#333] hover:text-black">
-            LIHAT SITUS
-          </Link>
-          <button
-            type="button"
-            onClick={keluar}
-            className="text-[12px] tracking-[2px] text-[#c62828] hover:text-black"
-          >
-            KELUAR
+          <button type="button" onClick={keluar} className="hover:text-white">
+            Keluar
           </button>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-[1440px] p-6 md:p-[60px]">{children}</main>
+
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-6 py-8 md:px-[60px] md:py-10">
+        {children}
+      </main>
     </div>
   );
 }

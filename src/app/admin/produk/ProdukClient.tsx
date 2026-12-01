@@ -2,20 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { PackageOpen, Plus } from "lucide-react";
+import { Package, Plus } from "lucide-react";
 import StatusBadge from "@/components/StatusBadge";
-import { KATEGORI_OPTIONS, formatRupiah } from "@/lib/constants";
+import { formatRupiah } from "@/lib/constants";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import type { Product } from "@/lib/types";
 
-const labelKategori = (kategori: string) =>
-  KATEGORI_OPTIONS.find((o) => o.value === kategori)?.label ?? kategori;
+const PAGE_SIZE = 10;
 
+// Frame Figma 829:1478 (isi) & 829:1593 (empty state)
 export default function ProdukClient({ products }: { products: Product[] }) {
   const [daftar, setDaftar] = useState(products);
+  const [halaman, setHalaman] = useState(1);
   const [target, setTarget] = useState<Product | null>(null);
   const [proses, setProses] = useState(false);
   const [error, setError] = useState("");
+
+  const totalHalaman = Math.max(1, Math.ceil(daftar.length / PAGE_SIZE));
+  const mulai = (halaman - 1) * PAGE_SIZE;
+  const tampil = daftar.slice(mulai, mulai + PAGE_SIZE);
 
   async function ubahStatus() {
     if (!target) return;
@@ -44,20 +49,31 @@ export default function ProdukClient({ products }: { products: Product[] }) {
     );
   }
 
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-[24px] font-bold tracking-[3px] text-black">KELOLA PRODUK</h1>
-          <p className="text-[14px] text-[#8a8a8a]">
-            {daftar.length} produk. Produk terjual tetap tampil di katalog.
-          </p>
-        </div>
+  if (daftar.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-5 py-24">
+        <Package size={48} strokeWidth={1} className="text-[#c4c4c4]" />
+        <p className="text-[20px] font-semibold text-black">Belum ada produk.</p>
         <Link
           href="/admin/produk/baru"
-          className="flex items-center gap-2 rounded-[2px] bg-black px-6 py-[12px] text-[11px] font-semibold tracking-[2px] text-white"
+          className="flex items-center gap-2 rounded-[2px] bg-black px-6 py-3 text-[11px] font-semibold tracking-[2px] text-white"
         >
-          <Plus size={14} />
+          <Plus size={16} />
+          TAMBAH PRODUK
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-[28px] font-bold tracking-[2px] text-black">Kelola Produk</h1>
+        <Link
+          href="/admin/produk/baru"
+          className="flex items-center gap-2 rounded-[2px] bg-black px-5 py-3 text-[11px] font-semibold tracking-[2px] text-white"
+        >
+          <Plus size={16} />
           TAMBAH PRODUK
         </Link>
       </div>
@@ -66,48 +82,84 @@ export default function ProdukClient({ products }: { products: Product[] }) {
         <p className="rounded-[2px] bg-[#fdecea] px-4 py-3 text-[13px] text-[#c62828]">{error}</p>
       ) : null}
 
-      {daftar.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-4 rounded-[3px] bg-white py-20 text-center">
-          <PackageOpen size={48} strokeWidth={1} className="text-[#e0e0e0]" />
-          <p className="text-[16px] font-semibold text-black">Belum ada produk.</p>
-          <p className="max-w-[320px] text-[13px] leading-[1.5] text-[#8a8a8a]">
-            Tambahkan motif pertama lewat tombol Tambah Produk.
-          </p>
-        </div>
-      ) : (
-        <div className="flex flex-col divide-y divide-[#e0e0e0] rounded-[3px] bg-white">
-          {daftar.map((produk) => (
-            <div
-              key={produk.kode}
-              className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- URL Storage, next/image belum dikonfigurasi */}
-              <img
-                src={produk.image_url ?? "/assets/logomark.svg"}
-                alt={produk.nama}
-                className="h-16 w-16 shrink-0 rounded-[2px] object-cover"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[15px] font-semibold text-black">{produk.nama}</p>
-                <p className="text-[12px] text-[#8a8a8a]">
-                  {produk.kode} · {labelKategori(produk.kategori)} ·{" "}
-                  {formatRupiah(produk.harga)}
-                </p>
+      <div className="overflow-x-auto rounded-[3px]">
+        <div className="min-w-[760px]">
+          <div className="flex items-center bg-[#f2f2f2] px-4 py-3 text-[11px] font-semibold tracking-[1px] text-[#8a8a8a]">
+            <p className="w-[60px]">Foto</p>
+            <p className="w-[100px]">Kode</p>
+            <p className="w-[150px]">Nama Motif</p>
+            <p className="w-[150px]">Harga</p>
+            <p className="w-[120px]">Status</p>
+            <p className="w-[180px]">Aksi</p>
+          </div>
+
+          {tampil.map((produk) => (
+            <div key={produk.kode} className="flex items-center px-4 py-[10px]">
+              <div className="w-[60px]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- URL Storage */}
+                <img
+                  src={produk.image_url ?? "/assets/logomark.svg"}
+                  alt={produk.nama}
+                  className="h-10 w-10 rounded-[3px] object-cover"
+                />
               </div>
-              <div className="flex items-center gap-4">
+              <p className="w-[100px] truncate text-[13px] text-[#333]">{produk.kode}</p>
+              <p className="w-[150px] truncate text-[13px] font-medium text-black">
+                {produk.nama}
+              </p>
+              <p className="w-[150px] text-[13px] font-semibold text-black">
+                {formatRupiah(produk.harga)}
+              </p>
+              <div className="w-[120px]">
                 <StatusBadge status={produk.status} />
+              </div>
+              <div className="w-[180px]">
                 <button
                   type="button"
                   onClick={() => setTarget(produk)}
-                  className="rounded-[2px] border border-[#e0e0e0] px-4 py-[10px] text-[10px] font-semibold tracking-[1px] text-black hover:border-black"
+                  className="rounded-[2px] bg-black px-[10px] py-1 text-[11px] text-white"
                 >
-                  {produk.status === "TERSEDIA" ? "TANDAI TERJUAL" : "TANDAI TERSEDIA"}
+                  {produk.status === "TERSEDIA" ? "Tandai Terjual" : "Tandai Tersedia"}
                 </button>
               </div>
             </div>
           ))}
         </div>
-      )}
+      </div>
+
+      {totalHalaman > 1 ? (
+        <div className="flex items-center justify-center gap-1">
+          <button
+            type="button"
+            onClick={() => setHalaman((h) => Math.max(1, h - 1))}
+            disabled={halaman === 1}
+            className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-white text-[13px] text-[#333] disabled:opacity-40"
+          >
+            {"<"}
+          </button>
+          {Array.from({ length: totalHalaman }, (_, i) => i + 1).map((nomor) => (
+            <button
+              key={nomor}
+              type="button"
+              onClick={() => setHalaman(nomor)}
+              aria-current={nomor === halaman ? "page" : undefined}
+              className={`flex h-9 w-9 items-center justify-center rounded-[2px] text-[13px] ${
+                nomor === halaman ? "bg-black font-bold text-white" : "bg-white text-[#333]"
+              }`}
+            >
+              {nomor}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setHalaman((h) => Math.min(totalHalaman, h + 1))}
+            disabled={halaman === totalHalaman}
+            className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-white text-[13px] text-[#333] disabled:opacity-40"
+          >
+            {">"}
+          </button>
+        </div>
+      ) : null}
 
       {target ? (
         <div

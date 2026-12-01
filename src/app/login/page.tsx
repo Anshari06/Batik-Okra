@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 
+const INPUT =
+  "w-full rounded-[3px] border border-[#e0e0e0] px-[14px] py-3 text-[14px] text-black outline-none placeholder:text-[#8a8a8a] focus:border-black";
+
+// Frame Figma 829:1355 — Admin Login
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [lihatSandi, setLihatSandi] = useState(false);
   const [error, setError] = useState("");
   const [proses, setProses] = useState(false);
 
@@ -32,37 +36,57 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#f2f2f2] px-6 py-12">
       <form
         onSubmit={masuk}
-        className="flex w-full max-w-[380px] flex-col gap-5 rounded-[3px] bg-white p-8"
+        className="flex w-[400px] max-w-full flex-col gap-6 rounded-[4px] bg-white p-10"
       >
-        <div className="flex flex-col gap-1">
-          <p className="text-[14px] font-extrabold tracking-[1px] text-black">
+        <div className="flex flex-col items-center gap-[10px]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo SVG lokal */}
+          <img
+            src="/assets/logomark.svg"
+            alt=""
+            width={30}
+            height={30}
+            className="h-[30px] w-[30px]"
+          />
+          <p className="text-[16px] font-extrabold tracking-[1px] text-black">
             BATIK OKRA SURABAYA
           </p>
-          <p className="text-[12px] tracking-[2px] text-[#8a8a8a]">MASUK ADMIN</p>
         </div>
 
-        <label className="flex flex-col gap-2 text-[12px] tracking-[1px] text-[#333]">
-          EMAIL
+        <p className="text-center text-[22px] font-bold text-black">Masuk Admin</p>
+
+        <label className="flex flex-col gap-[6px]">
+          <span className="text-[13px] font-medium text-[#333]">Email</span>
           <input
             type="email"
             required
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-[2px] border border-[#e0e0e0] px-4 py-[10px] text-[14px] text-black outline-none focus:border-black"
+            placeholder="Masukkan email"
+            className={INPUT}
           />
         </label>
 
-        <label className="flex flex-col gap-2 text-[12px] tracking-[1px] text-[#333]">
-          PASSWORD
-          <input
-            type="password"
-            required
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded-[2px] border border-[#e0e0e0] px-4 py-[10px] text-[14px] text-black outline-none focus:border-black"
-          />
+        <label className="flex flex-col gap-[6px]">
+          <span className="text-[13px] font-medium text-[#333]">Kata sandi</span>
+          <div className="relative">
+            <input
+              type={lihatSandi ? "text" : "password"}
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Masukkan kata sandi"
+              className={`${INPUT} pr-[110px]`}
+            />
+            <button
+              type="button"
+              onClick={() => setLihatSandi((v) => !v)}
+              className="absolute right-[14px] top-1/2 -translate-y-1/2 text-[12px] text-[#8a8a8a] hover:text-black"
+            >
+              {lihatSandi ? "Sembunyikan" : "Tampilkan"}
+            </button>
+          </div>
         </label>
 
         {error ? <p className="text-[13px] text-[#c62828]">{error}</p> : null}
@@ -70,14 +94,10 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={proses}
-          className="rounded-[2px] bg-black px-6 py-[12px] text-[11px] font-semibold tracking-[2px] text-white disabled:opacity-60"
+          className="w-full rounded-[2px] bg-black py-[14px] text-[12px] font-semibold tracking-[2px] text-white disabled:opacity-60"
         >
           {proses ? "MEMPROSES..." : "MASUK"}
         </button>
-
-        <Link href="/" className="text-center text-[12px] text-[#8a8a8a] hover:text-black">
-          ← Kembali ke situs
-        </Link>
       </form>
     </div>
   );
