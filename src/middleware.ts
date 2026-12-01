@@ -2,6 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Step 9: semua /admin/* hanya untuk user login; /login dilewati kalau sudah login.
+// shortcut: `ADMIN_BYPASS=1` di .env.local membuka /admin tanpa akun untuk pratinjau.
+// Jangan diset di Vercel; hapus begitu akun admin sudah ada.
+const BYPASS_ADMIN = process.env.ADMIN_BYPASS === "1";
+
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -28,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  if (!user && pathname.startsWith("/admin")) {
+  if (!user && pathname.startsWith("/admin") && !BYPASS_ADMIN) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
