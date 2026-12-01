@@ -142,6 +142,8 @@ const response = await fetch(
   )
 
   if (!response.ok) {
+    const errorText = await response.text().catch(() => '(gagal baca body error)')
+    console.error('Gemini API error body:', errorText)
     throw new Error(`VISION_PROVIDER_ERROR_${response.status}`)
   }
 
