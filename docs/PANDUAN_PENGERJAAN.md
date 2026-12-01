@@ -43,7 +43,7 @@ Aturan main:
 - [x] Step 8a — Sambung data Supabase (Beranda, Katalog, Detail)
 - [ ] Step 8 — Realtime status
 - [ ] Step 9 — Login admin
-- [ ] Step 10 — Dashboard admin
+- [x] Step 10 — Dashboard admin
 - [ ] Step 11 — Kelola produk (toggle status)
 - [ ] Step 12 — Form tambah produk + AI description
 - [ ] Step 13 — UI chatbot

@@ -17,9 +17,9 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | 7 | Kunjungi + tombol chat | ✅ | 2026-11-24 | `/kunjungi`: alamat, jam buka, tiket workshop, tips, peta Google Maps embed + tombol buka Maps, 3 kartu aktivitas, kartu WA/IG, FAQ `<details>`; tombol chat mengambang dari layout `(publik)` |
 | 8 | Realtime status produk | 🟡 | 2026-12-01 | Subscribe `postgres_changes` UPDATE di `KatalogClient`; belum diuji live (butuh akun admin untuk ubah status) |
 | 9 | Login admin | 🟡 | 2026-12-01 | `/login` + `middleware.ts` (`@supabase/ssr`); redirect `/admin` → `/login` sudah terbukti, login sukses belum diuji (belum ada akun) |
-| 10 | Dashboard admin | ⬜ | | |
-| 11 | Kelola produk (toggle status + konfirmasi) | ⬜ | | |
-| 12 | Form tambah produk + AI description | ⬜ | | `ai-describe` sudah ter-deploy |
+| 10 | Dashboard admin | ✅ | 2026-12-01 | `/admin`: Total/Tersedia/Terjual dari `count` query (`getStatistik`) |
+| 11 | Kelola produk (toggle status + konfirmasi) | 🟡 | 2026-12-01 | `/admin/produk`: daftar + tombol dua arah + dialog konfirmasi + empty state; ubah status belum diuji (belum ada akun) |
+| 12 | Form tambah produk + AI description | 🟡 | 2026-12-01 | `/admin/produk/baru`: upload foto ke bucket `produk`, panggil `ai-describe`, deskripsi/kategori/warna/pola bisa diedit, fallback manual; AI sudah diuji dengan foto asli (keyakinan 0.95), simpan produk belum diuji |
 | 13 | UI chatbot | ⬜ | | `chatbot` sudah ter-deploy |
 | 14 | Verifikasi visual & fungsional | ⬜ | | |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
@@ -46,11 +46,14 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 - Alamat & jam buka terpusat di `src/lib/constants.ts` (`ALAMAT`, `JAM_BUKA`): Senin–Jumat 08.00–17.00, Sabtu 08.00–14.00, Minggu tutup. Frame Beranda Figma masih menulis "Senin–Sabtu 08.00–17.00" — Figma belum diperbarui, kode mengikuti keputusan pengelola.
 - Nomor WhatsApp admin: `+62 822-6079-3266` (dipakai semua tombol WA) dan `+62 881-8160-672` (hanya ditampilkan di `/kunjungi`). Terpusat di `src/lib/constants.ts`.
 - Jawaban FAQ 2–5 di `/kunjungi` masih teks placeholder prototype (Figma hanya mengisi FAQ 1).
+- `ADMIN_BYPASS=1` di `.env.local` membuka `/admin` tanpa akun untuk pratinjau. **Jangan diset di Vercel** dan hapus setelah akun admin dibuat (ditandai `shortcut:` di `src/middleware.ts`).
+- `ai-describe` bisa mengembalikan kategori `sogan`/`kontemporer` yang belum ada di `KATEGORI_OPTIONS` (masih 4 mengikuti Figma) — admin memilih kategori manual di form.
 
 ## Riwayat
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-01 | Fase 4: dashboard admin (count query), kelola produk (toggle dua arah + dialog konfirmasi + empty state), form tambah produk (upload Storage + `ai-describe` + fallback manual). Bypass admin sementara lewat `ADMIN_BYPASS=1` untuk pratinjau lokal |
 | 2026-12-01 | Step 8a ✅: data publik pindah dari `mock-products.ts` ke Supabase (`src/lib/products.ts`, `mock-products.ts` dihapus). Beranda/Katalog/Detail render per request; detail tidak lagi SSG 20 kode tetap |
 | 2026-12-01 | Step 8b + 9 (kode): Realtime badge katalog, `/login`, `middleware.ts` proteksi `/admin/*`; uji live menunggu akun admin |
 | 2026-12-01 | Step 2 ✅: project Supabase live (tabel, RLS, Realtime, bucket, 2 Edge Function), `.env.local` + `.env.example` dibuat. Seed diganti 20 produk asli (kode slug, foto `/assets/`, `created_at` eksplisit, 16 TERSEDIA / 4 TERJUAL) — perlu dijalankan sekali di SQL Editor |
