@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { supabase } from "./supabase";
+import type { ProductStatus } from "./constants";
 import type { Product } from "./types";
 
 const KOLOM =
@@ -37,4 +38,25 @@ export async function getProdukMirip(produk: Product, batas = 4): Promise<Produc
   const sesama = tersedia.filter((p) => p.kategori === produk.kategori);
   const lainnya = tersedia.filter((p) => p.kategori !== produk.kategori);
   return [...sesama, ...lainnya].slice(0, batas);
+}
+
+// Step 10: statistik dashboard dari count query, bukan hardcode
+export async function getStatistik() {
+  const hitung = (status?: ProductStatus) => {
+    const query = supabase.from("products").select("*", { count: "exact", head: true });
+    return status ? query.eq("status", status) : query;
+  };
+
+  const [total, tersedia, terjual] = await Promise.all([
+    hitung(),
+    hitung("TERSEDIA"),
+    hitung("TERJUAL"),
+  ]);
+
+  const angka = (hasil: typeof total) => {
+    if (hasil.error) throw new Error(`Gagal menghitung produk: ${hasil.error.message}`);
+    return hasil.count ?? 0;
+  };
+
+  return { total: angka(total), tersedia: angka(tersedia), terjual: angka(terjual) };
 }
