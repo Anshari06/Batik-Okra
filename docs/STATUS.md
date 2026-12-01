@@ -18,9 +18,9 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | 8 | Realtime status produk | 🟡 | 2026-12-01 | Subscribe `postgres_changes` UPDATE di `KatalogClient`; belum diuji live (butuh akun admin untuk ubah status) |
 | 9 | Login admin | 🟡 | 2026-12-01 | `/login` + `middleware.ts` (`@supabase/ssr`); redirect `/admin` → `/login` sudah terbukti, login sukses belum diuji (belum ada akun) |
 | 10 | Dashboard admin | ✅ | 2026-12-01 | `/admin`: Total/Tersedia/Terjual dari `count` query (`getStatistik`) |
-| 11 | Kelola produk (toggle status + konfirmasi) | 🟡 | 2026-12-01 | `/admin/produk`: daftar + tombol dua arah + dialog konfirmasi + empty state; ubah status belum diuji (belum ada akun) |
+| 11 | Kelola produk (toggle status + konfirmasi) | 🟡 | 2026-12-01 | `/admin/produk`: tabel + paginasi 10/halaman sesuai frame 829:1478, tombol dua arah + dialog konfirmasi + empty state 829:1593; ubah status belum diuji (belum ada akun) |
 | 12 | Form tambah produk + AI description | 🟡 | 2026-12-01 | `/admin/produk/baru`: upload foto ke bucket `produk`, panggil `ai-describe`, deskripsi/kategori/warna/pola bisa diedit, fallback manual; AI sudah diuji dengan foto asli (keyakinan 0.95), simpan produk belum diuji |
-| 13 | UI chatbot | ⬜ | | `chatbot` sudah ter-deploy |
+| 13 | UI chatbot | 🟡 | 2026-12-01 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; endpoint `chatbot` diuji via curl (jawaban + rekomendasi benar), klik di browser belum diuji |
 | 14 | Verifikasi visual & fungsional | ⬜ | | |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
 
@@ -48,11 +48,14 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 - Jawaban FAQ 2–5 di `/kunjungi` masih teks placeholder prototype (Figma hanya mengisi FAQ 1).
 - `ADMIN_BYPASS=1` di `.env.local` membuka `/admin` tanpa akun untuk pratinjau. **Jangan diset di Vercel** dan hapus setelah akun admin dibuat (ditandai `shortcut:` di `src/middleware.ts`).
 - `ai-describe` bisa mengembalikan kategori `sogan`/`kontemporer` yang belum ada di `KATEGORI_OPTIONS` (masih 4 mengikuti Figma) — admin memilih kategori manual di form.
+- Login memakai **email + password** (PANDUAN Step 9). Frame Figma `829:1355` menulis "Nama pengguna" karena masih prototype; label form memakai "Email" agar sesuai Supabase Auth.
+- Kartu rekomendasi chatbot mengambil `harga`/`status`/`image_url` langsung dari tabel (RLS publik), karena kontrak `chatbot` hanya mengirim `{kode, nama, link}` dan tidak diubah (milik partner).
 
 ## Riwayat
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-01 | Fase 4 tampilan disamakan dengan frame Figma: Admin Bar `829:1434`, login `829:1355`, dashboard `829:1433` (2 kartu aksi + strip statistik), kelola produk `829:1478` (tabel + paginasi) & empty state `829:1593`. Fase 5: `ChatWidget` sesuai frame `829:990` (chip, bubble, kartu rekomendasi, counter 500), menggantikan `TanyaButton` polos di layout publik |
 | 2026-12-01 | Fase 4: dashboard admin (count query), kelola produk (toggle dua arah + dialog konfirmasi + empty state), form tambah produk (upload Storage + `ai-describe` + fallback manual). Bypass admin sementara lewat `ADMIN_BYPASS=1` untuk pratinjau lokal |
 | 2026-12-01 | Step 8a ✅: data publik pindah dari `mock-products.ts` ke Supabase (`src/lib/products.ts`, `mock-products.ts` dihapus). Beranda/Katalog/Detail render per request; detail tidak lagi SSG 20 kode tetap |
 | 2026-12-01 | Step 8b + 9 (kode): Realtime badge katalog, `/login`, `middleware.ts` proteksi `/admin/*`; uji live menunggu akun admin |
