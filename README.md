@@ -42,7 +42,7 @@ jadi katalog ini bukan toko biasa: begitu sebuah motif terjual, produknya tetap 
 | Tailwind CSS 3 | Styling, mengikuti design system dari Figma |
 | Supabase | Postgres, Auth, Storage, Realtime, Edge Functions |
 | Vercel | Hosting produksi |
-| Figma | Sumber desain (file `TS DESIGN`, page `batikokra`) |
+| Figma | Sumber desain (file `BatikOkra`, halaman utama) |
 
 ## 🔑 Akun Admin (Demo)
 
@@ -131,7 +131,7 @@ docs/              # dokumen perencanaan, status, screenshot
 | Peran | Nama | Fokus di proyek ini | Deliverable |
 |---|---|---|---|
 | System/Business Analyst | Muhammad Fachriditya | User stories & acceptance criteria (FR-01…FR-06), prioritas MoSCoW, analisis usability | Product backlog, acceptance criteria, laporan analisis |
-| UI/UX Designer | Abdullah Azzam | Wireframe → mockup Figma (beranda, katalog, detail, admin, chatbot), design system, handoff | File Figma `TS DESIGN`, aset visual |
+| UI/UX Designer | Abdullah Azzam | Wireframe → mockup Figma (beranda, katalog, detail, admin, chatbot), design system, handoff | File Figma `BatikOkra`, aset visual |
 | Frontend Developer | **Muhammad Anshari Shidqi** | Implementasi UI Next.js 14, komponen reusable, integrasi Supabase, responsif, perbaikan bug UI | Aplikasi web (`src/app`, `src/components`) |
 | Backend Developer | Ananda Farrel A.S. | Skema `products` + RLS, Storage `produk`, Edge Functions `ai-describe` & `chatbot`, keamanan | Migrasi SQL, Edge Function, dokumentasi endpoint |
 | QA/Tester | Muhammad Rizki Ibrahim | Test case, functional/regression/smoke test, usability testing, bug report | Test case, bug report, rekap feedback |
@@ -150,10 +150,13 @@ docs/              # dokumen perencanaan, status, screenshot
 4. Pastikan **Allow new users to sign up** = OFF (admin dibuat manual, bukan signup publik)
 5. Deploy, lalu uji ulang login, toggle status, dan realtime di domain produksi
 
-## 📚 Dokumen
+## 📚 Dokumen & Aset
 
 | Dokumen | Isi |
 |---|---|
+| [Figma — BatikOkra](https://www.figma.com/design/1C3LURq61vXlgQ9WKA7ksI/BatikOkra?node-id=1-2) | Desain UI: wireframe, mockup, prototype, design system |
+| [Google Sheets — Milestone Batik](https://docs.google.com/spreadsheets/d/1LlxqZmg90j62YxSEOQgUx6MvELVFDlA3WIlkpNlsGec/edit?usp=sharing) | Gantt chart, role & jobdesk, milestone (Minggu 9–16) |
+| [Google Docs — BRD, FSD & UTS](https://docs.google.com/document/d/1hT3wk2__-UpXTn6s444TSbD2DzHP5UOfSvdxo0zMrMk/edit?usp=drive_link) | Laporan analisis & dokumen akhir Kelompok 3 |
 | [`docs/STATUS.md`](docs/STATUS.md) | Progress pengerjaan + pembagian tugas |
 | [`docs/PANDUAN_PENGERJAAN.md`](docs/PANDUAN_PENGERJAAN.md) | Rencana step-by-step, skema DB, peta Figma → route |
 | [`docs/project-context.md`](docs/project-context.md) | Aturan teknis & domain wajib |
@@ -162,6 +165,7 @@ docs/              # dokumen perencanaan, status, screenshot
 
 ## 📝 Catatan
 
-- Proyek tugas kuliah; motif dan foto milik Kampung Batik Okra Surabaya.
+- Tugas mata kuliah **Desain Thinking (TI-C2)**, Universitas Airlangga — Kelompok 3.
+- Motif dan foto milik Kampung Batik Okra Surabaya.
 - Aturan yang tidak boleh dilanggar: **1 motif = 1 produk**, produk terjual tetap tampil,
   status hanya `TERSEDIA`/`TERJUAL`, dan semua teks UI Bahasa Indonesia.
