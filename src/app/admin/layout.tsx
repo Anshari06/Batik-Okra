@@ -66,7 +66,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   async function keluar() {
     await supabaseBrowser.auth.signOut();
-    router.replace("/login");
+    router.replace("/");
     router.refresh();
   }
 
