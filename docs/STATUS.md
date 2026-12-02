@@ -23,6 +23,9 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | 13 | UI chatbot | ✅ | 2026-12-02 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; diuji di browser (390px): tanya "Kawung Biru" dijawab "sudah terjual" + 3 kartu motif mirip |
 | 14 | Verifikasi visual & fungsional | ✅ | 2026-12-02 | Semua route 200/404 sesuai, tidak ada overflow horizontal di 390px (9 halaman), filter/pencarian/reset katalog benar, semua tombol WA ke `6282260793266`, login/toggle/realtime terbukti, 20/20 foto Storage HTTP 200, form tambah produk & tabel kelola dirapikan untuk layar kecil |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
+| 16 | Redesign admin (sidebar + dashboard + badge fitur) | ✅ | 2026-12-02 | `admin/layout.tsx` jadi sidebar hitam + drawer mobile; dashboard: 4 kartu angka (total/tersedia/terjual/nilai stok), profil admin login, 5 produk terbaru. Komponen `FeatureBadge` (`On Going`/`Next Update`) menandai fitur yang UI-nya siap tapi backend belum ada |
+| 17 | Kelola produk: edit, hapus, cari | ✅ | 2026-12-02 | Form produk diekstrak ke `admin/produk/ProdukForm.tsx` (dipakai `baru` & `[kode]/edit`); hapus produk + konfirmasi (RLS `authenticated`); pencarian nama/kode di tabel. Bug lama ikut diperbaiki: `step={1000}` pada input harga membuat harga bulat ditolak validasi browser sehingga produk tidak bisa disimpan |
+| 18 | Halaman Konten (badge Next Update) + Pengaturan | ✅ | 2026-12-02 | `/admin/konten/[slug]` menampilkan alamat, jam buka, WhatsApp dari `constants.ts` dalam keadaan read-only + badge `Next Update` (butuh tabel konten, belum ada). `/admin/pengaturan` hanya menampilkan identitas: nama tetap "Admin Batik Okra", email dari sesi login, read-only (ganti email/password lewat dashboard Supabase) |
 
 ## Backend (partner)
 
@@ -56,6 +59,7 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-02 | Redesign UI admin (Step 16–18): sidebar + drawer mobile, dashboard buku-stok (4 kartu angka, profil admin, produk terbaru), edit/hapus/cari produk, halaman Konten read-only berbadge `Next Update`, halaman Pengaturan read-only (nama tetap "Admin Batik Okra", email dari sesi). Perbaikan bug: input harga `step=1000` menolak harga bulat sehingga form simpan produk selalu gagal. Backend tidak berubah (tetap tabel `products` + Auth). |
 | 2026-12-02 | Seed 20 motif asli dijalankan + 20 foto dipindah ke Storage bucket `produk` (semua `image_url` jadi URL Storage, 20/20 HTTP 200). Akun admin `admin@batikokra.com` dibuat; login, toggle status, realtime, dan chatbot diuji. `ADMIN_BYPASS` dihapus dari `.env.local`. README ditambah bagian akun demo |
 | 2026-12-02 | Step 14 (verifikasi): 9 halaman dicek di 390px tanpa overflow horizontal, filter/pencarian katalog & semua tautan WA benar, panel chat diuji di browser. Polish admin: header kelola produk menumpuk di mobile, tabel jadi kartu di bawah `sm`, input foto diganti tombol `PILIH FOTO` + nama berkas |
 | 2026-12-01 | Fase 4 tampilan disamakan dengan frame Figma: Admin Bar `829:1434`, login `829:1355`, dashboard `829:1433` (2 kartu aksi + strip statistik), kelola produk `829:1478` (tabel + paginasi) & empty state `829:1593`. Fase 5: `ChatWidget` sesuai frame `829:990` (chip, bubble, kartu rekomendasi, counter 500), menggantikan `TanyaButton` polos di layout publik |
