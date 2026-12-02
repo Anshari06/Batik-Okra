@@ -43,13 +43,22 @@ export default async function AdminPage() {
   const nilaiStok = tersedia.reduce((jumlah, p) => jumlah + p.harga, 0);
   const terbaru = produk.slice(0, 5);
 
+  // Keterangan "terakhir diperbarui" diambil dari produk terbaru (getProducts urut created_at desc).
+  const updateTerakhir = produk[0]?.created_at
+    ? new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }).format(new Date(produk[0].created_at))
+    : null;
+
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-[26px] font-bold tracking-[-0.3px] text-black">Dashboard</h1>
           <p className="mt-1 text-[13px] text-[#6b6b6b]">
-            Masuk sebagai {email || "admin"} · ringkasan stok katalog Batik Okra hari ini.
+            Ringkasan stok katalog Batik Okra hari ini.
           </p>
         </div>
         <Link
@@ -60,6 +69,29 @@ export default async function AdminPage() {
           TAMBAH PRODUK
         </Link>
       </div>
+
+      {/* Card sambutan: foto workshop asli Batik Okra, digelapkan supaya teks terbaca. */}
+      <section className="relative isolate overflow-hidden rounded-[2px] bg-black">
+        {/* eslint-disable-next-line @next/next/no-img-element -- aset lokal */}
+        <img
+          src="/assets/tentang.jpg"
+          alt=""
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[55%_78%]"
+        />
+        {/* Gradasi gelap di kiri supaya teks terbaca, kain batik tetap kelihatan di kanan. */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/35" />
+        <div className="flex flex-wrap items-end justify-between gap-6 px-6 py-7 sm:px-8 sm:py-9">
+          <div className="min-w-0">
+            <p className="text-[12px] text-[#c9c9c9]">Selamat datang kembali</p>
+            <p className="mt-1 truncate text-[24px] font-bold tracking-[-0.3px] text-white sm:text-[28px]">
+              {email || "Admin Batik Okra"}
+            </p>
+          </div>
+          <p className="text-[12px] text-[#c9c9c9]">
+            {updateTerakhir ? `Katalog diperbarui ${updateTerakhir}` : "Katalog belum berisi produk"}
+          </p>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-px bg-[#e5e5e5] sm:grid-cols-2 lg:grid-cols-4">
         <Angka label="Total produk" nilai={String(produk.length)} ket="Seluruh motif terdaftar" />
