@@ -67,11 +67,11 @@ export default function ProdukClient({ products }: { products: Product[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-[28px] font-bold tracking-[2px] text-black">Kelola Produk</h1>
         <Link
           href="/admin/produk/baru"
-          className="flex items-center gap-2 rounded-[2px] bg-black px-5 py-3 text-[11px] font-semibold tracking-[2px] text-white"
+          className="flex items-center gap-2 whitespace-nowrap rounded-[2px] bg-black px-5 py-3 text-[11px] font-semibold tracking-[2px] text-white"
         >
           <Plus size={16} />
           TAMBAH PRODUK
@@ -82,7 +82,38 @@ export default function ProdukClient({ products }: { products: Product[] }) {
         <p className="rounded-[2px] bg-[#fdecea] px-4 py-3 text-[13px] text-[#c62828]">{error}</p>
       ) : null}
 
-      <div className="overflow-x-auto rounded-[3px]">
+      {/* Mobile: kartu; desktop: tabel (frame 829:1478) */}
+      <div className="flex flex-col divide-y divide-[#f2f2f2] rounded-[3px] bg-white sm:hidden">
+        {tampil.map((produk) => (
+          <div key={produk.kode} className="flex flex-col gap-3 p-4">
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- URL Storage */}
+              <img
+                src={produk.image_url ?? "/assets/logomark.svg"}
+                alt={produk.nama}
+                className="h-12 w-12 shrink-0 rounded-[3px] object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[14px] font-medium text-black">{produk.nama}</p>
+                <p className="truncate text-[12px] text-[#8a8a8a]">{produk.kode}</p>
+              </div>
+              <StatusBadge status={produk.status} />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[13px] font-semibold text-black">{formatRupiah(produk.harga)}</p>
+              <button
+                type="button"
+                onClick={() => setTarget(produk)}
+                className="whitespace-nowrap rounded-[2px] bg-black px-3 py-[6px] text-[11px] text-white"
+              >
+                {produk.status === "TERSEDIA" ? "Tandai Terjual" : "Tandai Tersedia"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-[3px] sm:block">
         <div className="min-w-[760px]">
           <div className="flex items-center bg-[#f2f2f2] px-4 py-3 text-[11px] font-semibold tracking-[1px] text-[#8a8a8a]">
             <p className="w-[60px]">Foto</p>
@@ -103,14 +134,14 @@ export default function ProdukClient({ products }: { products: Product[] }) {
                   className="h-10 w-10 rounded-[3px] object-cover"
                 />
               </div>
-              <p className="w-[100px] truncate text-[13px] text-[#333]">{produk.kode}</p>
-              <p className="w-[150px] truncate text-[13px] font-medium text-black">
+              <p className="w-[100px] truncate pr-4 text-[13px] text-[#333]">{produk.kode}</p>
+              <p className="w-[150px] truncate pr-4 text-[13px] font-medium text-black">
                 {produk.nama}
               </p>
-              <p className="w-[150px] text-[13px] font-semibold text-black">
+              <p className="w-[150px] pr-4 text-[13px] font-semibold text-black">
                 {formatRupiah(produk.harga)}
               </p>
-              <div className="w-[120px]">
+              <div className="w-[120px] pr-4">
                 <StatusBadge status={produk.status} />
               </div>
               <div className="w-[180px]">

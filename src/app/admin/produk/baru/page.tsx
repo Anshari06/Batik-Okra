@@ -221,11 +221,21 @@ export default function TambahProdukPage() {
             </div>
             <div className="flex flex-col gap-2">
               <input
+                id="foto-produk"
                 type="file"
                 accept="image/*"
                 onChange={pilihFoto}
-                className="text-[13px] text-[#333] file:mr-3 file:rounded-[2px] file:border file:border-[#e0e0e0] file:bg-white file:px-4 file:py-2 file:text-[11px] file:font-semibold file:tracking-[1px]"
+                className="sr-only"
               />
+              <label
+                htmlFor="foto-produk"
+                className="w-fit cursor-pointer rounded-[2px] border border-[#e0e0e0] bg-white px-4 py-2 text-[11px] font-semibold tracking-[1px] text-black hover:border-black"
+              >
+                PILIH FOTO
+              </label>
+              <p className="max-w-[240px] truncate text-[12px] text-[#8a8a8a]">
+                {berkas?.name ?? "Belum ada file dipilih"}
+              </p>
               <p className="text-[12px] text-[#8a8a8a]">JPG/PNG, maksimal 5MB.</p>
             </div>
           </div>

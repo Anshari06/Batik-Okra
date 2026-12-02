@@ -1,6 +1,6 @@
 # Status Pengerjaan — Batik Okra
 
-Terakhir diperbarui: **2026-12-01** oleh Anshari Shidqi (frontend)
+Terakhir diperbarui: **2026-12-02** oleh Anshari Shidqi (frontend)
 
 Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblokir
 
@@ -20,8 +20,8 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | 10 | Dashboard admin | ✅ | 2026-12-01 | `/admin`: Total/Tersedia/Terjual dari `count` query (`getStatistik`) |
 | 11 | Kelola produk (toggle status + konfirmasi) | 🟡 | 2026-12-01 | `/admin/produk`: tabel + paginasi 10/halaman sesuai frame 829:1478, tombol dua arah + dialog konfirmasi + empty state 829:1593; ubah status belum diuji (belum ada akun) |
 | 12 | Form tambah produk + AI description | 🟡 | 2026-12-01 | `/admin/produk/baru`: upload foto ke bucket `produk`, panggil `ai-describe`, deskripsi/kategori/warna/pola bisa diedit, fallback manual; AI sudah diuji dengan foto asli (keyakinan 0.95), simpan produk belum diuji |
-| 13 | UI chatbot | 🟡 | 2026-12-01 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; endpoint `chatbot` diuji via curl (jawaban + rekomendasi benar), klik di browser belum diuji |
-| 14 | Verifikasi visual & fungsional | ⬜ | | |
+| 13 | UI chatbot | 🟡 | 2026-12-02 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; diuji di browser (390px): tanya "Kawung Biru" dijawab "sudah terjual" + 3 kartu motif mirip |
+| 14 | Verifikasi visual & fungsional | 🟡 | 2026-12-02 | Semua route 200/404 sesuai, tidak ada overflow horizontal di 390px (9 halaman), filter/pencarian/reset katalog benar, semua tombol WA ke `6282260793266`, form tambah produk & tabel kelola dirapikan untuk layar kecil. Sisa: login, ubah status, simpan produk, realtime (butuh akun admin) |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
 
 ## Backend (partner)
@@ -50,11 +50,13 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 - `ai-describe` bisa mengembalikan kategori `sogan`/`kontemporer` yang belum ada di `KATEGORI_OPTIONS` (masih 4 mengikuti Figma) — admin memilih kategori manual di form.
 - Login memakai **email + password** (PANDUAN Step 9). Frame Figma `829:1355` menulis "Nama pengguna" karena masih prototype; label form memakai "Email" agar sesuai Supabase Auth.
 - Kartu rekomendasi chatbot mengambil `harga`/`status`/`image_url` langsung dari tabel (RLS publik), karena kontrak `chatbot` hanya mengirim `{kode, nama, link}` dan tidak diubah (milik partner).
+- Verifikasi mobile 390px harus lewat emulasi DevTools/CDP: Chrome headless `--window-size=390,844` dipaksa minimum ~500px, jadi screenshot terlihat terpotong padahal layout tidak overflow (dicek `scrollWidth === innerWidth`).
 
 ## Riwayat
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-02 | Step 14 (verifikasi): 9 halaman dicek di 390px tanpa overflow horizontal, filter/pencarian katalog & semua tautan WA benar, panel chat diuji di browser. Polish admin: header kelola produk menumpuk di mobile, tabel jadi kartu di bawah `sm`, input foto diganti tombol `PILIH FOTO` + nama berkas |
 | 2026-12-01 | Fase 4 tampilan disamakan dengan frame Figma: Admin Bar `829:1434`, login `829:1355`, dashboard `829:1433` (2 kartu aksi + strip statistik), kelola produk `829:1478` (tabel + paginasi) & empty state `829:1593`. Fase 5: `ChatWidget` sesuai frame `829:990` (chip, bubble, kartu rekomendasi, counter 500), menggantikan `TanyaButton` polos di layout publik |
 | 2026-12-01 | Fase 4: dashboard admin (count query), kelola produk (toggle dua arah + dialog konfirmasi + empty state), form tambah produk (upload Storage + `ai-describe` + fallback manual). Bypass admin sementara lewat `ADMIN_BYPASS=1` untuk pratinjau lokal |
 | 2026-12-01 | Step 8a ✅: data publik pindah dari `mock-products.ts` ke Supabase (`src/lib/products.ts`, `mock-products.ts` dihapus). Beranda/Katalog/Detail render per request; detail tidak lagi SSG 20 kode tetap |
