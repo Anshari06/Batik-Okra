@@ -78,6 +78,22 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
 
 ---
 
+## 🔑 Akun Admin (Demo)
+
+> ### ⚠️ Akun demo — ganti sebelum produksi
+>
+> | | |
+> |---|---|
+> | **Email** | `admin@batikokra.com` |
+> | **Password** | `123456` |
+> | **Halaman login** | `/login` → redirect otomatis ke `/admin` |
+>
+> Akun ini dibuat manual di **Supabase → Authentication → Users** (bukan signup publik).
+> Repo ini publik, jadi kredensial di atas bisa dilihat siapa pun — **ganti password**
+> di dashboard Supabase sebelum situs dipakai produksi.
+
+---
+
 ## 📚 Dokumen
 
 | Dokumen | Isi |

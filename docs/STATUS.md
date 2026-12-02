@@ -9,19 +9,19 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 | # | Step | Status | Tanggal | Catatan |
 |---|---|---|---|---|
 | 1 | Scaffold Next.js 14 + TS + Tailwind | ✅ | 2026-11-23 | App Router, `src/`, alias `@/*` |
-| 2 | Project Supabase + tabel + RLS + seed | ✅ | 2026-12-01 | Project `jwliwrtbhwvlkhxtllpo` live: tabel + RLS + Realtime + bucket `produk` + 2 Edge Function ter-deploy. Seed 20 produk asli (foto `/assets/`) menunggu dijalankan di SQL Editor. `.env.local` sudah dibuat |
+| 2 | Project Supabase + tabel + RLS + seed | ✅ | 2026-12-02 | Project `jwliwrtbhwvlkhxtllpo` live: tabel `products` + RLS + Realtime + bucket `produk` (20 foto, public read) + 2 Edge Function. Seed 20 motif asli sudah dijalankan; `image_url` memakai URL Storage (bukan `/assets/`) |
 | 3 | Konstanta & komponen dasar | ✅ | 2026-11-23 | `constants.ts`, `supabase.ts`, `types.ts`, Header/Footer/StatusBadge/ProductCard/TanyaButton, font Inter, route group `(publik)` |
 | 4 | Beranda | ✅ | 2026-11-23 | 9 section Figma; produk dari `mock-products.ts` (TODO Step 5); gambar memakai foto asli sejak Step 5 |
 | 5 | Katalog + filter + empty state | ✅ | 2026-11-23 | Filter search/ketersediaan/kategori/warna/asal/harga + reset, sort Terbaru/Harga, Load More, 2 empty state; data masih `mock-products.ts` (20 produk) |
 | 6 | Detail produk (TERSEDIA/TERJUAL) | ✅ | 2026-11-24 | `/produk/[kode]` statis 20 kode; badge otomatis, gambar `opacity-55` + Sold Banner saat TERJUAL, tombol WA berisi nama+kode, Motif Mirip maks 4 |
 | 7 | Kunjungi + tombol chat | ✅ | 2026-11-24 | `/kunjungi`: alamat, jam buka, tiket workshop, tips, peta Google Maps embed + tombol buka Maps, 3 kartu aktivitas, kartu WA/IG, FAQ `<details>`; tombol chat mengambang dari layout `(publik)` |
-| 8 | Realtime status produk | 🟡 | 2026-12-01 | Subscribe `postgres_changes` UPDATE di `KatalogClient`; belum diuji live (butuh akun admin untuk ubah status) |
-| 9 | Login admin | 🟡 | 2026-12-01 | `/login` + `middleware.ts` (`@supabase/ssr`); redirect `/admin` → `/login` sudah terbukti, login sukses belum diuji (belum ada akun) |
-| 10 | Dashboard admin | ✅ | 2026-12-01 | `/admin`: Total/Tersedia/Terjual dari `count` query (`getStatistik`) |
-| 11 | Kelola produk (toggle status + konfirmasi) | 🟡 | 2026-12-01 | `/admin/produk`: tabel + paginasi 10/halaman sesuai frame 829:1478, tombol dua arah + dialog konfirmasi + empty state 829:1593; ubah status belum diuji (belum ada akun) |
-| 12 | Form tambah produk + AI description | 🟡 | 2026-12-01 | `/admin/produk/baru`: upload foto ke bucket `produk`, panggil `ai-describe`, deskripsi/kategori/warna/pola bisa diedit, fallback manual; AI sudah diuji dengan foto asli (keyakinan 0.95), simpan produk belum diuji |
-| 13 | UI chatbot | 🟡 | 2026-12-02 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; diuji di browser (390px): tanya "Kawung Biru" dijawab "sudah terjual" + 3 kartu motif mirip |
-| 14 | Verifikasi visual & fungsional | 🟡 | 2026-12-02 | Semua route 200/404 sesuai, tidak ada overflow horizontal di 390px (9 halaman), filter/pencarian/reset katalog benar, semua tombol WA ke `6282260793266`, form tambah produk & tabel kelola dirapikan untuk layar kecil. Sisa: login, ubah status, simpan produk, realtime (butuh akun admin) |
+| 8 | Realtime status produk | ✅ | 2026-12-02 | Subscribe `postgres_changes` UPDATE di `KatalogClient`; diuji live 2 tab: admin menandai Parang Okra TERJUAL → badge di `/katalog` berubah tanpa reload, lalu balik TERSEDIA |
+| 9 | Login admin | ✅ | 2026-12-02 | `/login` + `middleware.ts` (`@supabase/ssr`); diuji dengan akun `admin@batikokra.com`: login → redirect `/admin`, `/admin` tanpa sesi → `/login` |
+| 10 | Dashboard admin | ✅ | 2026-12-01 | `/admin`: Total/Tersedia/Terjual dari `count` query (`getStatistik`) — tampil 20/16/4 sesuai data seed |
+| 11 | Kelola produk (toggle status + konfirmasi) | ✅ | 2026-12-02 | `/admin/produk`: tabel + paginasi 10/halaman sesuai frame 829:1478, tombol dua arah + dialog konfirmasi + empty state 829:1593; toggle dua arah diuji ke DB |
+| 12 | Form tambah produk + AI description | ✅ | 2026-12-02 | `/admin/produk/baru`: upload foto ke bucket `produk`, panggil `ai-describe`, deskripsi/kategori/warna/pola bisa diedit, fallback manual; diuji manual: upload foto + AI (keyakinan 0.95) + simpan produk tampil di katalog |
+| 13 | UI chatbot | ✅ | 2026-12-02 | `ChatWidget` sesuai frame 829:990: sapaan, 3 chip, bubble user/bot, kartu rekomendasi (foto/harga/badge), input + counter 500; diuji di browser (390px): tanya "Kawung Biru" dijawab "sudah terjual" + 3 kartu motif mirip |
+| 14 | Verifikasi visual & fungsional | ✅ | 2026-12-02 | Semua route 200/404 sesuai, tidak ada overflow horizontal di 390px (9 halaman), filter/pencarian/reset katalog benar, semua tombol WA ke `6282260793266`, login/toggle/realtime terbukti, 20/20 foto Storage HTTP 200, form tambah produk & tabel kelola dirapikan untuk layar kecil |
 | 15 | Deploy Vercel + UAT | ⬜ | | |
 
 ## Backend (partner)
@@ -46,7 +46,7 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 - Alamat & jam buka terpusat di `src/lib/constants.ts` (`ALAMAT`, `JAM_BUKA`): Senin–Jumat 08.00–17.00, Sabtu 08.00–14.00, Minggu tutup. Frame Beranda Figma masih menulis "Senin–Sabtu 08.00–17.00" — Figma belum diperbarui, kode mengikuti keputusan pengelola.
 - Nomor WhatsApp admin: `+62 822-6079-3266` (dipakai semua tombol WA) dan `+62 881-8160-672` (hanya ditampilkan di `/kunjungi`). Terpusat di `src/lib/constants.ts`.
 - Jawaban FAQ 2–5 di `/kunjungi` masih teks placeholder prototype (Figma hanya mengisi FAQ 1).
-- `ADMIN_BYPASS=1` di `.env.local` membuka `/admin` tanpa akun untuk pratinjau. **Jangan diset di Vercel** dan hapus setelah akun admin dibuat (ditandai `shortcut:` di `src/middleware.ts`).
+- Public signup Supabase **masih ON** per 2026-12-02 (`disable_signup=false`). Wajib dimatikan di Authentication → Providers → Email sebelum deploy: policy `products` memberi hak tulis ke **semua** user `authenticated`, jadi siapa pun yang bisa signup otomatis jadi "admin".
 - `ai-describe` bisa mengembalikan kategori `sogan`/`kontemporer` yang belum ada di `KATEGORI_OPTIONS` (masih 4 mengikuti Figma) — admin memilih kategori manual di form.
 - Login memakai **email + password** (PANDUAN Step 9). Frame Figma `829:1355` menulis "Nama pengguna" karena masih prototype; label form memakai "Email" agar sesuai Supabase Auth.
 - Kartu rekomendasi chatbot mengambil `harga`/`status`/`image_url` langsung dari tabel (RLS publik), karena kontrak `chatbot` hanya mengirim `{kode, nama, link}` dan tidak diubah (milik partner).
@@ -56,6 +56,7 @@ Legenda: ✅ selesai · 🟡 sedang dikerjakan · ⬜ belum mulai · ⛔ terblok
 
 | Tanggal | Perubahan |
 |---|---|
+| 2026-12-02 | Seed 20 motif asli dijalankan + 20 foto dipindah ke Storage bucket `produk` (semua `image_url` jadi URL Storage, 20/20 HTTP 200). Akun admin `admin@batikokra.com` dibuat; login, toggle status, realtime, dan chatbot diuji. `ADMIN_BYPASS` dihapus dari `.env.local`. README ditambah bagian akun demo |
 | 2026-12-02 | Step 14 (verifikasi): 9 halaman dicek di 390px tanpa overflow horizontal, filter/pencarian katalog & semua tautan WA benar, panel chat diuji di browser. Polish admin: header kelola produk menumpuk di mobile, tabel jadi kartu di bawah `sm`, input foto diganti tombol `PILIH FOTO` + nama berkas |
 | 2026-12-01 | Fase 4 tampilan disamakan dengan frame Figma: Admin Bar `829:1434`, login `829:1355`, dashboard `829:1433` (2 kartu aksi + strip statistik), kelola produk `829:1478` (tabel + paginasi) & empty state `829:1593`. Fase 5: `ChatWidget` sesuai frame `829:990` (chip, bubble, kartu rekomendasi, counter 500), menggantikan `TanyaButton` polos di layout publik |
 | 2026-12-01 | Fase 4: dashboard admin (count query), kelola produk (toggle dua arah + dialog konfirmasi + empty state), form tambah produk (upload Storage + `ai-describe` + fallback manual). Bypass admin sementara lewat `ADMIN_BYPASS=1` untuk pratinjau lokal |
